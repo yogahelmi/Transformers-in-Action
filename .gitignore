@@ -1,0 +1,9 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+outputs/
+data_ch06/
+hf_cache/
+*.pt
+*.safetensors
+wandb/
