@@ -60,6 +60,8 @@ Repositori ini berisi satu Jupyter Notebook untuk setiap bab buku. Setiap notebo
 - Setiap konsep pada sel tersebut **direproduksi ulang** dengan model kecil yang terbuka (Qwen2.5-0.5B-Instruct, SmolLM2-135M, GPT-2, DistilBERT, BERT-mini, ModernBERT, SmolVLM-256M, Whisper-tiny, dll.) atau diimplementasikan dari nol di PyTorch, sehingga hasilnya terlihat sebagai output nyata.
 - Jumlah data dan langkah training (SFT, DPO, GRPO) lebih kecil daripada di buku. Hasil kuantitatif karenanya berbeda, tetapi **alur dan polanya sama**.
 - Beberapa listing buku mengandung salah cetak, bug, atau API yang sudah usang (mis. `RELU(...)` dan `self.d_v` di Bab 2, `Owen/Owen3-Embedding` di Bab 3, pipeline `translation` yang dihapus di transformers 5, dan penalisasi token di Bab 10). Perbaikannya dijelaskan di sel terkait.
+- Penyesuaian untuk transformers v5 dan GPU T4 antara lain: training dengan FP32 (`bf16=False`, karena T4 tidak mendukung bf16 secara native), `warmup_steps` pecahan menggantikan `warmup_ratio`, nama dataset ber-*namespace* (`aps/super_glue`, `nyu-mll/glue`), dan `tokenizer(...)` menggantikan `encode_plus`.
+- Setiap interpretasi ditulis berdasarkan **output aktual** run Colab, termasuk hasil yang tidak sesuai harapan (mis. halusinasi VLM kecil di Bab 6, LoRA yang kalah dari full fine-tuning pada model kecil di Bab 8, dan masalah *cold start* GRPO di Bab 5 beserta solusinya).
 
 ## Cara Menjalankan
 
